@@ -1,0 +1,6 @@
+pandas
+numpy
+pyarrow
+requests
+beautifulsoup4
+tzdata

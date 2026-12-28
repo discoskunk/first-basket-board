@@ -1,0 +1,14 @@
+{
+  "books": [
+    "fliff",
+    "novig",
+    "bovada",
+    "kalshi",
+    "polymarket_us"
+  ],
+  "paid_plan": false,
+  "paid_books": [
+    "rebet",
+    "courtside"
+  ]
+}

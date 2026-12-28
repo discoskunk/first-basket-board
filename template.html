@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>First basket board</title>
+<meta name="claude:search" content="Daily NBA first basket and tip-off dashboard. For each game it picks a side from tip win rates, head-to-head and team stats, then shortlists players by first baskets allowed by position, with starting lineups, sportsbook prices and a personal pick list. Royal blue and white cheat-sheet look. Also known as a tip-off cheat sheet or first basket model.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111214);--ink:light-dark(#0c1220,#f1f2f4);--mute:light-dark(#545d6e,#a9afba);--line:light-dark(#d5dae4,#33363d);--soft:light-dark(#f1f4fa,#1b1d21);--blue:light-dark(#0549c4,#0a46b4);--link:light-dark(#0549c4,#8db4ff);--hot:light-dark(#ffe3cc,#5a2a08);--hotink:light-dark(#8a3200,#ffc79c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:32px}h3{font-size:28px}p{margin:0}
+.band{padding:28px max(16px,calc((100vw - 1240px)/2))}
+table{border-collapse:collapse;width:100%}th{font-weight:600;font-size:13px;color:var(--mute);text-align:left}td,th{padding:7px 8px}
+.r{text-align:right}.c{text-align:center}small{font-size:13px;color:var(--mute)}
+:focus-visible{outline:3px solid #ff8a3d;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{background:var(--blue);color:#fff}.top .sub{margin:8px 0 20px;max-width:75ch}
+.g{background:var(--bg);color:var(--ink);border-radius:8px;padding:14px 16px;margin-top:14px;display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:10px 24px}
+.g h3 small{font:400 14px Barlow,sans-serif}.g .take{font-size:19px;font-weight:700;margin:4px 0 6px}.g ol{margin:0;padding:0;list-style:none;font-size:14px;line-height:1.4}.g ol li{padding:4px 0;border-top:1px solid var(--line)}
+.p{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.6fr) 74px 170px 104px;gap:6px 14px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.p:first-child{border:0}
+.pl{font-size:19px;font-weight:700;line-height:1.2}.num{font-size:21px;font-weight:700;line-height:1.2}
+.tag{display:inline-block;background:var(--hot);color:var(--hotink);font-size:13px;font-weight:600;border-radius:4px;padding:0 6px}
+.lab{display:block;font-size:13px;font-weight:600;color:var(--link)}
+.p input{width:92px;height:44px;font:600 16px Barlow,sans-serif;color:var(--ink);background:var(--soft);border:1px solid var(--mute);border-radius:6px;padding:0 10px}
+.edge{display:block;font-size:13px;color:var(--mute);margin-top:4px}
+.p button{height:44px;border:1px solid var(--link);border-radius:6px;background:none;color:var(--link);font:600 15px Barlow,sans-serif;cursor:pointer}.p button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+#mine{margin-top:16px;font-size:17px}
+@media(max-width:960px){.g{grid-template-columns:1fr}}@media(max-width:700px){.p{grid-template-columns:1fr 1fr}.p>:nth-child(-n+2){grid-column:1/-1}.p button{grid-column:1/-1}}
+</style>
+<header class="top band"><h1>First basket board</h1><p class="sub" id="sub"></p><div id="picks"></div><p id="mine" aria-live="polite"></p></header>
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}.bar h2{margin-right:auto}
+.bar button{height:44px;padding:0 16px;border:1px solid var(--mute);border-radius:6px;background:none;color:var(--ink);font:600 16px Barlow,sans-serif;cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+#games{display:grid;gap:24px}.game{border:1px solid var(--line);border-radius:8px;padding:16px;background:var(--soft)}
+.gh{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-bottom:12px}
+.gh p{flex:1 1 280px}.yes{font-weight:700;color:var(--link)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.team{background:var(--bg);border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.tn{padding:7px 12px;font-weight:700;font-size:18px;display:flex;justify-content:space-between}
+.jump{padding:8px 12px;font-weight:600}
+.four{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}
+.four div{padding:8px 4px;text-align:center;font-size:13px;color:var(--mute);line-height:1.25}.four div+div{border-left:1px solid var(--line)}.four b{display:block;font-size:23px;color:var(--ink)}
+.team table{font-size:14px}.team td,.team th{padding:5px 6px;border-top:1px solid var(--line)}.team th:first-child,.team td:first-child{padding-left:12px}
+.team .cap{background:var(--blue);color:#fff;font-weight:600;padding:5px 12px;font-size:14px}
+.hot{background:var(--hot);color:var(--hotink);font-weight:700}
+</style>
+<main class="band"><div class="bar"><h2>Tip-off sheet</h2></div><div id="games"></div></main>
+<style>
+.bt{background:var(--soft)}.bt>p{max-width:70ch;margin:8px 0 20px}.bt h3{margin:32px 0 8px}
+.br{display:grid;grid-template-columns:minmax(0,270px) 1fr;gap:4px 16px;align-items:center;margin-bottom:12px}
+.br i{display:block;height:28px;background:var(--mute);border-radius:0 4px 4px 0}.br.on i{background:var(--link)}.br span{display:flex;align-items:center;gap:10px}.br b{font-size:21px}
+.bt td{border-top:1px solid var(--line)}.bt li{margin-bottom:6px;max-width:75ch}.bt ul{padding-left:20px;margin:0}
+@media(max-width:600px){.br{grid-template-columns:1fr}}
+</style>
+<section class="band bt"><h2>How the rule has done</h2><p id="btp"></p><div id="bars"></div><h3>By step of the ladder</h3><div style="overflow-x:auto"><table style="max-width:860px"><thead><tr><th>What decided it</th><th class="r">Games</th><th class="r">Team scored first</th><th class="r">Position match hit</th><th class="r">Best history hit</th></tr></thead><tbody id="steps"></tbody></table></div>
+<h3>How to read this</h3><ul id="notes"></ul></section>
+<script>{
+const D=/*DATA*/null,$=i=>document.getElementById(i),SL=['PG','SG','SF','PF','C'];
+const e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const pc=(a,b)=>b?Math.round(100*a/b)+'%':'–',p1=x=>(100*x).toFixed(1)+'%';
+const am=o=>(o>0?'+':'')+o,imp=o=>o>0?100/(o+100):-o/(100-o);
+const fair=p=>{const o=p<.5?100*(1-p)/p:-100*p/(1-p);return am(Math.round(o/5)*5)};
+const tm=t=>new Date(t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/New_York'})+' ET';
+const day=d=>new Date(d+'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+const anyOdds=D.odds==='ok';
+const list=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a.at(-1):a[0];
+const HOW={both:'Better tip win % and leads head-to-head',tip:'Better tip win %, never faced each other',h2h:'Head-to-head overrules tip win %',close:'Better tip win %, head-to-head can’t overrule it',stats:'Tip win % can’t decide, so team stats',none:'No edge found'};
+$('sub').textContent=`${day(D.date)}. ${D.games.length?`${D.games.length} games.`:'No NBA games today.'} Lineups: ${D.lineups}. Results through ${day(D.through)}. Updated ${tm(D.built)}. Odds: ${D.odds_note}.`;
+const KEY='fb2-'+D.date;let S={price:{},play:[]};try{S={...S,...JSON.parse(localStorage.getItem(KEY))}}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const why=g=>{const A=g.away,B=g.home,w=g.side==='a'?A:B,l=g.side==='a'?B:A,sd=k=>g.votes[k]==='a'?A.abbr:g.votes[k]==='b'?B.abbr:'level',tp=x=>x.tip[0]+x.tip[1]?p1(x.tip[0]/(x.tip[0]+x.tip[1])):'no tips';
+ const L=[`Tip win: ${e(A.jumper)} ${tp(A)}, ${e(B.jumper)} ${tp(B)}`,`Head-to-head: ${g.h2h[0]+g.h2h[1]?`${e(A.abbr)} ${g.h2h[0]}–${g.h2h[1]} ${e(B.abbr)}${g.h2h[0]!==g.h2h[1]?` (${pc(Math.max(...g.h2h),g.h2h[0]+g.h2h[1])} to ${e(g.h2h[0]>g.h2h[1]?A.abbr:B.abbr)})`:''}`:'never met'}`];
+ if(g.step==='stats'||g.step==='none')L.push(`Scores first: ${sd('first')}. Shots to 1st make: ${sd('fga')}. 1st shot made: ${sd('made')}`);
+ if(g.side)L.push(`${e(l.abbr)} allows most to ${list(g.slots)||'no one yet'}${g.slots.length?`: ${l.allowed[g.slots[0]]} of ${l.allowed_n}${g.slots.length>1?' each':''} (${pc(l.allowed[g.slots[0]],l.allowed_n)})`:''}`);
+ if(g.step==='close'&&g.h2h[0]+g.h2h[1]===1)L.push('Only one meeting, so head-to-head can’t overrule');
+ for(const x of[A,B]){const p=x.lineup.find(p=>p.name===x.jumper);if(p&&p.tag)L.push(`<b>${e(x.jumper)} is ${e(p.tag)}.</b> If he sits, this side can change`)}
+ return L.map(x=>`<li>${x}</li>`).join('')};
+$('picks').innerHTML=D.games.map((g,gi)=>{const w=g.side==='a'?g.away:g.home;
+ return `<section class="g"><div><h3>${e(g.away.abbr)} @ ${e(g.home.abbr)} <small>${g.started?'Started':tm(g.time)}</small></h3><p class="take">${g.side?`Take ${e(w.abbr)}`:'No side'}<small style="display:block;font-weight:400">${HOW[g.step]}</small></p><ol>${why(g)}</ol></div><div>${g.targets.map((t,i)=>{
+ const o=Object.entries(t.odds).sort((a,b)=>b[1]-a[1]),k=Object.entries(t.types).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).map(x=>x[1]+' '+x[0].replace('3P','3-pointer').toLowerCase()).join(', '),id=e(t.team+' '+t.name),on=S.play.includes(t.team+' '+t.name);
+ return `<div class="p"><div><span class="pl">${e(t.name)}</span> ${e(t.slot)} ${t.tag?`<span class="tag">${e(t.tag)}</span>`:''}<span class="lab">${t.fit&&t.best?'Position match and best history':t.fit?'Position match':'Best history on this team'}</span></div>
+ <small>Team’s first shot ${pc(t.shot,t.starts)}, team’s first basket ${pc(t.first,t.starts)}, game’s first ${pc(t.game,t.starts)} in ${t.starts} starts${k?`<br>Makes: ${k}`:''}</small>
+ <div><span class="num">${p1(t.est)}</span><small style="display:block">fair ${fair(t.est)}</small></div>
+ <div>${o.length?`<span class="num">${am(o[0][1])}</span> ${e(o[0][0])}<span class="edge">Needs ${p1(imp(o[0][1]))}. ${o.slice(1).map(x=>e(x[0])+' '+am(x[1])).join(', ')}</span>`:anyOdds?'<small>No price pulled</small>':''}<input id="pr-${gi}-${i}" data-k="${id}" data-p="${t.est}" placeholder="+900" aria-label="Your price for ${e(t.name)}"><span class="edge"></span></div>
+ <button id="pk-${gi}-${i}" data-k="${id}" aria-pressed="${on}">${on?'On my list':'Add'}</button></div>`}).join('')}</div></section>`}).join('');
+const edge=x=>{const v=parseInt(x.value.replace(/[^\d-]/g,''),10);x.nextElementSibling.textContent=Math.abs(v)>=100?`Needs ${p1(imp(v))} to break even`:'Type a price'};
+document.querySelectorAll('.p input').forEach(x=>{x.value=S.price[x.dataset.k]||'';edge(x);x.addEventListener('input',()=>{edge(x);S.price[x.dataset.k]=x.value;save()})});
+const mine=()=>{$('mine').textContent=S.play.length?`My list (${S.play.length}): ${S.play.join(', ')}`:'My list is empty. Add players as you narrow it down.'};mine();
+document.querySelectorAll('.p button').forEach(x=>x.addEventListener('click',()=>{const k=x.dataset.k,on=!S.play.includes(k);S.play=on?[...S.play,k]:S.play.filter(y=>y!==k);x.setAttribute('aria-pressed',on);x.textContent=on?'On my list':'Add';save();mine()}));
+const ink=c=>{const n=parseInt(c,16),f=v=>(v/=255)<=.04?v/12.9:((v+.055)/1.055)**2.4;return .2126*f(n>>16)+.7152*f(n>>8&255)+.0722*f(n&255)>.2?'#000':'#fff'};
+const team=(t,g)=>{const c=/^[0-9a-f]{6}$/i.test(t.color)?t.color:'0549c4',s=t.tip[0]+t.tip[1],opp=t===g.away?g.home:g.away,on=g.side&&(g.side==='a'?g.home:g.away)===t,
+ pick=new Set(g.targets.filter(x=>x.team===t.abbr).map(x=>x.name)),mx=Math.max(...t.lineup.map(p=>p.est));
+ const row=(l,o,n,h)=>`<tr><td>${l}</td>${SL.map(k=>`<td class="c${h&&g.slots.includes(k)?' hot':''}">${pc(o[k],n)}</td>`).join('')}</tr>`;
+ return `<div class="team"><div class="tn" style="background:#${c};color:${ink(c)}"><span>${e(t.abbr)} ${e(t.name)}</span><span style="font-size:14px">${e(t.status==='Last starters'?t.status:t.status+' lineup')}</span></div>
+ <p class="jump">Jumper: ${e(t.jumper)} <small>${t.tip[0]}–${t.tip[1]} on opening tips</small></p>
+ <div class="four"><div><b>${pc(t.tip[0],s)}</b>Tip win</div><div><b>${pc(t.scored_first,t.games)}</b>Scores first</div><div><b>${t.fga??'–'}</b>Shots to 1st make</div><div><b>${pc(t.shot_made,t.games)}</b>1st shot made</div></div>
+ <div class="cap">First basket by position</div><table><thead><tr><th></th>${SL.map(k=>`<th class="c">${k}</th>`).join('')}</tr></thead><tbody>
+ ${row(`Allowed (${t.allowed_n} games)`,t.allowed,t.allowed_n,on)}${row(`Opp. first make (${t.opp_n})`,t.opp_first,t.opp_n)}${row(`Scored (${t.games})`,t.scored,t.games)}</tbody></table>
+ <div class="cap">Starters</div><table><thead><tr><th>Player</th><th class="r">1st shot</th><th class="r">Team 1st</th><th class="r">Game 1st</th><th class="r">Est.</th></tr></thead><tbody>
+ ${t.lineup.map(p=>{const k=Object.entries(p.types).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).map(x=>x[1]+' '+x[0].toLowerCase()).join(', ');return `<tr class="${pick.has(p.name)?'hot':''}"><td><b>${e(p.slot)}</b> ${e(p.name)}${p.tag?` <span class="tag">${e(p.tag)}</span>`:''}${k?`<br><small>${k}</small>`:''}</td><td class="r">${pc(p.shot,p.starts)}</td><td class="r">${pc(p.first,p.starts)}</td><td class="r">${pc(p.game,p.starts)}</td><td class="r">${p.est===mx?`<b>${p1(p.est)}</b>`:p1(p.est)}</td></tr>`}).join('')}</tbody></table></div>`};
+$('games').innerHTML=D.games.map(g=>{const w=g.side==='a'?g.away:g.home;
+ return `<article class="game"><div class="gh"><h3>${e(g.away.abbr)} @ ${e(g.home.abbr)}</h3><span>${tm(g.time)}</span><p>${g.side?`<span class="yes">Take ${e(w.abbr)}.</span> ${HOW[g.step]}.`:HOW.none}</p></div><div class="two">${team(g.away,g)}${team(g.home,g)}</div></article>`}).join('')||'<p>No games to show.</p>';
+const B=D.backtest;
+$('btp').textContent=`Replayed on ${B.games.toLocaleString()} games since 2024–25, using only what was known before each tip. The team it takes scored first ${p1(B.team_first)} of the time. The head-to-head needs two meetings to overrule: after a single meeting, the team it pointed to scored first in only ${p1(B.one.rate)} of ${B.one.n} games, against ${p1(B.more.rate)} of ${B.more.n} with two or more.`;
+$('steps').innerHTML=['both','tip','h2h','close','stats'].filter(k=>B.steps[k].games).map(k=>[k,HOW[k]]).map(([k,l])=>`<tr><td>${l}</td><td class="r">${B.steps[k].games.toLocaleString()}</td><td class="r"><b>${p1(B.steps[k].team_first)}</b></td><td class="r">${p1(B.steps[k].rule.rate)}</td><td class="r">${p1(B.steps[k].best.rate)}</td></tr>`).join('');
+$('bars').innerHTML=[['Average starter on the team taken',B.starter],['Position match',B.rule],['Best history on the team taken',B.best,1]].map(([l,x,on])=>`<div class="br${on?' on':''}"><div>${l}<br><small>${x.hits.toLocaleString()} of ${x.n.toLocaleString()}, breaks even at ${fair(x.rate)}</small></div><span><i style="width:${x.rate/.2*100}%"></i><b>${p1(x.rate)}</b></span></div>`).join('');
+$('notes').innerHTML=['Start with the jumper who has the higher tip win %. If he also leads the head-to-head, or they have never met, take his team. If the other jumper has won 66% or more of at least two meetings, take that team instead. Otherwise stay with tip win %. Tips cover this season and the two before it, playoffs included.',
+'Position match: the starter at each position the other team has given up the most first baskets to. Ties keep every tied position. Best history is an extra option, the starter on that team with the highest estimated chance.',
+'“Allowed” counts games where the opponent scored the first basket of the game, this season. “Opp. first make” counts every opponent’s first made shot, so it covers more games.',
+'First basket means the first made field goal. Free throws don’t count here; check how each book settles it.',
+'Estimated chance uses the tip matchup and each player’s own record of first shots and first makes, recent seasons weighted most. The highest on each team is bold. It does not use the position-allowed split.',
+'Position labels for past games are worked out from listed position, height and assists. They agree with RotoWire’s labels for about three in four players, and nearly all misses are one spot off.',
+'Lineups can change until tip-off. Recheck any player marked Ques.',
+'Odds can be pulled from Fliff, Novig, Bovada, Kalshi and Polymarket US on the free plan, and ReBet and Courtside on a paid plan. Type in prices from Betr and Sleeper. Exchange prices are before fees.'].map(x=>`<li>${x}</li>`).join('');
+}</script></body></html>

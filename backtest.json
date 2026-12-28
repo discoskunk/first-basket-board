@@ -1,0 +1,276 @@
+{
+ "games": 2642,
+ "team_first": 0.5431,
+ "starter": {
+  "n": 13210,
+  "hits": 1435,
+  "rate": 0.1086
+ },
+ "rule": {
+  "n": 3477,
+  "hits": 379,
+  "rate": 0.109
+ },
+ "best": {
+  "n": 2642,
+  "hits": 378,
+  "rate": 0.1431
+ },
+ "both": {
+  "n": 689,
+  "hits": 101,
+  "rate": 0.1466
+ },
+ "rule_only": {
+  "n": 2788,
+  "hits": 278,
+  "rate": 0.0997
+ },
+ "all_games": 2642,
+ "steps": {
+  "both": {
+   "games": 1048,
+   "team_first": 0.5496,
+   "starter": {
+    "n": 5240,
+    "hits": 576,
+    "rate": 0.1099
+   },
+   "rule": {
+    "n": 1354,
+    "hits": 158,
+    "rate": 0.1167
+   },
+   "best": {
+    "n": 1048,
+    "hits": 140,
+    "rate": 0.1336
+   },
+   "both": {
+    "n": 267,
+    "hits": 38,
+    "rate": 0.1423
+   },
+   "rule_only": {
+    "n": 1087,
+    "hits": 120,
+    "rate": 0.1104
+   }
+  },
+  "tip": {
+   "games": 989,
+   "team_first": 0.5389,
+   "starter": {
+    "n": 4945,
+    "hits": 533,
+    "rate": 0.1078
+   },
+   "rule": {
+    "n": 1284,
+    "hits": 144,
+    "rate": 0.1121
+   },
+   "best": {
+    "n": 989,
+    "hits": 157,
+    "rate": 0.1587
+   },
+   "both": {
+    "n": 251,
+    "hits": 48,
+    "rate": 0.1912
+   },
+   "rule_only": {
+    "n": 1033,
+    "hits": 96,
+    "rate": 0.0929
+   }
+  },
+  "h2h": {
+   "games": 132,
+   "team_first": 0.553,
+   "starter": {
+    "n": 660,
+    "hits": 73,
+    "rate": 0.1106
+   },
+   "rule": {
+    "n": 196,
+    "hits": 23,
+    "rate": 0.1173
+   },
+   "best": {
+    "n": 132,
+    "hits": 19,
+    "rate": 0.1439
+   },
+   "both": {
+    "n": 49,
+    "hits": 7,
+    "rate": 0.1429
+   },
+   "rule_only": {
+    "n": 147,
+    "hits": 16,
+    "rate": 0.1088
+   }
+  },
+  "close": {
+   "games": 434,
+   "team_first": 0.5323,
+   "starter": {
+    "n": 2170,
+    "hits": 231,
+    "rate": 0.1065
+   },
+   "rule": {
+    "n": 587,
+    "hits": 52,
+    "rate": 0.0886
+   },
+   "best": {
+    "n": 434,
+    "hits": 54,
+    "rate": 0.1244
+   },
+   "both": {
+    "n": 114,
+    "hits": 8,
+    "rate": 0.0702
+   },
+   "rule_only": {
+    "n": 473,
+    "hits": 44,
+    "rate": 0.093
+   }
+  },
+  "stats": {
+   "games": 39,
+   "team_first": 0.5641,
+   "starter": {
+    "n": 195,
+    "hits": 22,
+    "rate": 0.1128
+   },
+   "rule": {
+    "n": 56,
+    "hits": 2,
+    "rate": 0.0357
+   },
+   "best": {
+    "n": 39,
+    "hits": 8,
+    "rate": 0.2051
+   },
+   "both": {
+    "n": 8,
+    "hits": 0,
+    "rate": 0.0
+   },
+   "rule_only": {
+    "n": 48,
+    "hits": 2,
+    "rate": 0.0417
+   }
+  }
+ },
+ "seasons": {
+  "2025": {
+   "games": 1166,
+   "team_first": 0.5309,
+   "starter": {
+    "n": 5830,
+    "hits": 619,
+    "rate": 0.1062
+   },
+   "rule": {
+    "n": 1469,
+    "hits": 156,
+    "rate": 0.1062
+   },
+   "best": {
+    "n": 1166,
+    "hits": 156,
+    "rate": 0.1338
+   },
+   "both": {
+    "n": 293,
+    "hits": 39,
+    "rate": 0.1331
+   },
+   "rule_only": {
+    "n": 1176,
+    "hits": 117,
+    "rate": 0.0995
+   }
+  },
+  "2026": {
+   "games": 1166,
+   "team_first": 0.5429,
+   "starter": {
+    "n": 5830,
+    "hits": 633,
+    "rate": 0.1086
+   },
+   "rule": {
+    "n": 1565,
+    "hits": 179,
+    "rate": 0.1144
+   },
+   "best": {
+    "n": 1166,
+    "hits": 170,
+    "rate": 0.1458
+   },
+   "both": {
+    "n": 311,
+    "hits": 50,
+    "rate": 0.1608
+   },
+   "rule_only": {
+    "n": 1254,
+    "hits": 129,
+    "rate": 0.1029
+   }
+  },
+  "2027": {
+   "games": 310,
+   "team_first": 0.5903,
+   "starter": {
+    "n": 1550,
+    "hits": 183,
+    "rate": 0.1181
+   },
+   "rule": {
+    "n": 443,
+    "hits": 44,
+    "rate": 0.0993
+   },
+   "best": {
+    "n": 310,
+    "hits": 52,
+    "rate": 0.1677
+   },
+   "both": {
+    "n": 85,
+    "hits": 12,
+    "rate": 0.1412
+   },
+   "rule_only": {
+    "n": 358,
+    "hits": 32,
+    "rate": 0.0894
+   }
+  }
+ },
+ "one": {
+  "n": 147,
+  "hits": 60,
+  "rate": 0.4082
+ },
+ "more": {
+  "n": 132,
+  "hits": 73,
+  "rate": 0.553
+ }
+}
