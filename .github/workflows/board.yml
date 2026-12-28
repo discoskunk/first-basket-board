@@ -1,0 +1,37 @@
+name: First basket board
+on:
+  workflow_dispatch:
+  schedule:            # 8:30 AM and 3:30 PM Central, in winter and summer time
+    - cron: "30 14 * * *"
+    - cron: "30 21 * * *"
+    - cron: "30 13 * * *"
+    - cron: "30 20 * * *"
+permissions: {contents: read, pages: write, id-token: write}
+concurrency: {group: pages}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment: {name: github-pages}
+    steps:
+      - id: gate
+        env: {CRON: "${{ github.event.schedule }}"}
+        run: |
+          off=$(TZ=America/Chicago date +%z); go=yes
+          case "$CRON" in
+            "30 14 * * *"|"30 21 * * *") [ "$off" = "-0600" ] || go=no ;;
+            "30 13 * * *"|"30 20 * * *") [ "$off" = "-0500" ] || go=no ;;
+          esac
+          echo "go=$go" >> "$GITHUB_OUTPUT"
+      - if: steps.gate.outputs.go == 'yes'
+        uses: actions/checkout@v4
+      - if: steps.gate.outputs.go == 'yes'
+        uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - if: steps.gate.outputs.go == 'yes'
+        run: pip install -r requirements.txt && python run.py
+        env: {ODDS_API_KEY: "${{ secrets.ODDS_API_KEY }}"}
+      - if: steps.gate.outputs.go == 'yes'
+        uses: actions/upload-pages-artifact@v3
+        with: {path: site}
+      - if: steps.gate.outputs.go == 'yes'
+        uses: actions/deploy-pages@v4
